@@ -23,7 +23,7 @@ RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/wh
 # 2. Install the rest of the requirements. Pip will see torch is already installed.
 RUN pip install --no-cache-dir -r requirements_docker.txt
 
-# --- Safe Cleanup ---
+# --- Safe Cleanup ----
 # We are removing tests and caches, but NOT stripping the binaries.
 RUN find /app/venv -type d -name "tests" -exec rm -rf {} + && \
     find /app/venv -type d -name "__pycache__" -exec rm -rf {} + && \
